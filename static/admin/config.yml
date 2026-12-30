@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: raihankr/raihankr
+  branch: main
+
+# nuno resolves Markdown images against Hugo's assets folder, so uploads go
+# there and are referenced with a leading slash (trimmed by the theme).
+media_folder: /assets/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: /content/posts
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime, picker_utc: true }
+      - { label: Draft, name: draft, widget: boolean, default: true }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Series, name: series, widget: list, required: false }
+      - { label: Series Order, name: seriesOrder, widget: number, required: false, value_type: int }
+      - { label: Body, name: body, widget: markdown }

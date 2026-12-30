@@ -1,0 +1,87 @@
+baseURL = "https://www.raihankr.my.id/"
+locale = "en-us"
+title = "Raihan Khairul Rochman"
+theme = "nuno"
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  category = "categories"
+  series = "series"
+  tag = "tags"
+
+# JSON is the ⌘K search index and the theme needs it on the home page.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "series"
+    weight = 40
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    # Class-based highlighting, so the theme's palettes drive the colours.
+    noClasses = false
+
+[params]
+  brand = "raihankr"
+  description = "Software developer and computer science enthusiast."
+  tagline = "Notes, since 2026."
+  accent = "#e8b04b"
+  accentLight = ""
+  ground = "brown"
+  defaultTheme = "auto"
+  homeHeader = "masthead"
+  homeStyle = "grid"
+  mainSections = ["posts"]
+  DateFormat = "January 2, 2006"
+
+  [params.author]
+    name = "Raihan Khairul Rochman"
+
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:han@raihankr.my.id"
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/raihankr"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Writing"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 20
+
+[security.funcs]
+  getenv = ["^HUGO_", "^CI$"]
