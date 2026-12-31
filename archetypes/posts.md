@@ -1,0 +1,12 @@
+---
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
+description: ""
+date: {{ .Date }}
+draft: true
+categories: []
+tags: []
+series: []
+seriesOrder:
+seriesGroup: ""
+---
+

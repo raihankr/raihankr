@@ -25,4 +25,30 @@ collections:
       - { label: Tags, name: tags, widget: list, required: false }
       - { label: Series, name: series, widget: list, required: false }
       - { label: Series Order, name: seriesOrder, widget: number, required: false, value_type: int }
+      - { label: Series Group, name: seriesGroup, widget: string, required: false }
       - { label: Body, name: body, widget: markdown }
+
+  - name: certs
+    label: Certs
+    label_singular: Certification
+    folder: /content/certs
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short Title, name: shortTitle, widget: string, required: false }
+      - { label: Date, name: date, widget: datetime, picker_utc: true }
+      - { label: Draft, name: draft, widget: boolean, default: true }
+      - label: Certification Metadata
+        name: certMeta
+        widget: object
+        fields:
+          - { label: Issuer, name: issuer, widget: string }
+          - { label: Badge Image, name: badgeImage, widget: string, required: false, hint: "Path under assets/ (e.g. images/badges/foo.png) or a full URL" }
+          - { label: Earned Date, name: earnedDate, widget: datetime, type: date, picker_utc: true, required: false }
+          - { label: Expiry Date, name: expiryDate, widget: datetime, type: date, picker_utc: true, required: false }
+          - { label: Status, name: status, widget: string, required: false, default: Active }
+          - { label: Level, name: level, widget: string, required: false }
+          - { label: Credential ID, name: credentialId, widget: string, required: false }
+          - { label: Credential URL, name: credentialUrl, widget: string, required: false }
+          - { label: Skills, name: skills, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown, required: false }

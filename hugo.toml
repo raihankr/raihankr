@@ -50,16 +50,17 @@ buildExpired = false
 
 [params]
   brand = "raihankr"
-  description = "Software developer and computer science enthusiast."
+  description = "Undergraduate student in astronomy and computer science enthusiast."
   tagline = "Notes, since 2026."
-  accent = "#e8b04b"
+  accent = ""
   accentLight = ""
-  ground = "brown"
+  ground = "purple"
   defaultTheme = "auto"
-  homeHeader = "masthead"
-  homeStyle = "grid"
+  homeHeader = "profile"
+  homeStyle = "ledger"
   mainSections = ["posts"]
   DateFormat = "January 2, 2006"
+  portrait = "images/portrait.jpg"
 
   [params.author]
     name = "Raihan Khairul Rochman"
@@ -77,11 +78,26 @@ buildExpired = false
     name = "Writing"
     url = "/posts/"
     weight = 10
+  # [[menu.main]]
+  #   identifier = "Resume"
+  #   name = "Resume"
+  #   url = "/resume/"
+  #   weight = 20
+  [[menu.main]]
+    identifier = "certs"
+    name = "Certs"
+    url = "/certs/"
+    weight = 30
+  [[menu.main]]
+    identifier = "now"
+    name = "Now"
+    url = "/now/"
+    weight = 40
   [[menu.main]]
     identifier = "about"
     name = "About"
     url = "/about/"
-    weight = 20
+    weight = 100
 
 [security.funcs]
   getenv = ["^HUGO_", "^CI$"]
