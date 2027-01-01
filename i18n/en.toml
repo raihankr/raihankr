@@ -136,6 +136,9 @@ other = "Updated {{ .date }}"
 [tagged]
 other = "Tagged · {{ .tags }}"
 
+[tagsLabel]
+other = "Tags"
+
 [linkToSection]
 other = "Link to this section"
 

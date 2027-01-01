@@ -50,7 +50,7 @@ buildExpired = false
 
 [params]
   brand = "raihankr"
-  description = "Undergraduate student in astronomy and computer science enthusiast."
+  description = "Undergraduate student in astronomy and a computer science enthusiast."
   tagline = "Notes, since 2026."
   accent = ""
   accentLight = ""

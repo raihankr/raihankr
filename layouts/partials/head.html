@@ -167,6 +167,13 @@ html[data-theme='light'][data-ground='blue'] {
   --line: #d5e0e8; --surface: #e6eef5; --accent: #2f6b95;
   --accent-ink: #f3f7fb; --ground-swatch: #1f1a29;
 }
+.post__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.post__tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.post__tag {
+  padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+}
+.post__tag:hover { color: var(--accent); border-color: var(--accent); }
 @media print {
   html[data-theme='dark'],
   html[data-theme='light'],
