@@ -2,7 +2,7 @@
 title: New Year, New Me?
 description: ''
 date: 2027-01-01T08:31:00Z
-draft: true
+draft: false
 categories: []
 tags:
   - Life Update
