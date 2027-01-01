@@ -139,6 +139,45 @@ other = "Tagged · {{ .tags }}"
 [tagsLabel]
 other = "Tags"
 
+[allTags]
+other = "All tags"
+
+[allSeries]
+other = "All series"
+
+[allProjectTags]
+other = "All project tags"
+
+[allTechnologies]
+other = "All technologies"
+
+[projectTagsLabel]
+other = "Project tags"
+
+[projectGallery]
+other = "Project gallery"
+
+[previousImage]
+other = "Previous image"
+
+[nextImage]
+other = "Next image"
+
+[goToImage]
+other = "Go to image {{ .number }}"
+
+[projectLabel]
+other = "Project"
+
+[liveDemo]
+other = "Live demo"
+
+[sourceCode]
+other = "Source code"
+
+[technologies]
+other = "Technologies"
+
 [linkToSection]
 other = "Link to this section"
 

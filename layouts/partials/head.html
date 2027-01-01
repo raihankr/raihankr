@@ -129,12 +129,12 @@ d.setAttribute('data-theme',t);d.setAttribute('data-ground',g);d.style.colorSche
 {{- /* Fonts */ -}}
 <link rel="preload" href="{{ "fonts/nunito-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
-{{- /* Styles, inlined to remove the render-blocking request */ -}}
+{{- /* Stylesheets are external and fingerprinted so HTML stays small. */ -}}
 {{- /* ExecuteAsTemplate so the @font-face URLs go through relURL — a literal
        /fonts/... would 404 on any site served from a sub-path. */ -}}
 {{- with resources.Get "css/nuno.css" }}
   {{- $css := . | resources.ExecuteAsTemplate "css/nuno.css" $ | minify | fingerprint -}}
-  <style>{{ $css.Content | safeCSS }}</style>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- end }}
 
 {{- /* Accent override must come AFTER the stylesheet: it sets the same :root
@@ -145,47 +145,11 @@ d.setAttribute('data-theme',t);d.setAttribute('data-ground',g);d.style.colorSche
 <style>:root{--accent-dark:{{ $a | safeCSS }};--accent-light:{{ $aLight | safeCSS }}}</style>
 {{- end }}
 
-{{- /* Custom ground palettes: purple replaces brown (default), blue replaces green. */ -}}
-<style>
-html[data-theme='dark'][data-ground='purple'] {
-  --bg: #1f1a29; --ink: #f1eaf4; --muted: #a99fb3;
-  --line: #3a3046; --surface: #2a2236; --accent: #a875ff;
-  --accent-ink: #1f1a29; --ground-swatch: #18222d;
-}
-html[data-theme='dark'][data-ground='blue'] {
-  --bg: #18222d; --ink: #eaf1f5; --muted: #a2b0bd;
-  --line: #2c3c4c; --surface: #212e3b; --accent: #38bdf8;
-  --accent-ink: #18222d; --ground-swatch: #1f1a29;
-}
-html[data-theme='light'][data-ground='purple'] {
-  --bg: #f9f5fb; --ink: #2a2230; --muted: #6e6278;
-  --line: #e5dce8; --surface: #f0e9f3; --accent: #6b3fa0;
-  --accent-ink: #f9f5fb; --ground-swatch: #18222d;
-}
-html[data-theme='light'][data-ground='blue'] {
-  --bg: #f3f7fb; --ink: #1a2630; --muted: #586978;
-  --line: #d5e0e8; --surface: #e6eef5; --accent: #2f6b95;
-  --accent-ink: #f3f7fb; --ground-swatch: #1f1a29;
-}
-.post__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.post__tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.post__tag {
-  padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
-  font-size: 13px; font-weight: 700; color: var(--muted);
-}
-.post__tag:hover { color: var(--accent); border-color: var(--accent); }
-@media print {
-  html[data-theme='dark'],
-  html[data-theme='light'],
-  html[data-theme='dark'][data-ground='purple'],
-  html[data-theme='dark'][data-ground='blue'],
-  html[data-theme='light'][data-ground='purple'],
-  html[data-theme='light'][data-ground='blue'] {
-    --bg: #fff; --ink: #000; --muted: #444;
-    --line: #bbb; --surface: #fff; --accent: #000; --accent-ink: #fff;
-  }
-}
-</style>
+{{- /* Site overrides: purple/blue ground palettes, tag pills, carousel, print. */ -}}
+{{- with resources.Get "css/custom.css" }}
+  {{- $custom := . | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $custom.RelPermalink }}" integrity="{{ $custom.Data.Integrity }}">
+{{- end }}
 
 {{- /* Only link an icon that actually exists — a hardcoded /favicon.ico is a
        404 on every page of a site that does not have one. params.favicon wins;

@@ -28,6 +28,32 @@ collections:
       - { label: Series Group, name: seriesGroup, widget: string, required: false }
       - { label: Body, name: body, widget: markdown }
 
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: /content/projects
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime, picker_utc: true }
+      - { label: Draft, name: draft, widget: boolean, default: true }
+      - { label: Status, name: status, widget: string, required: false, default: active }
+      - { label: Technologies, name: technologies, widget: list, required: false }
+      - { label: Repository URL, name: repo, widget: string, required: false }
+      - { label: Demo URL, name: demo, widget: string, required: false }
+      - { label: Project Tags, name: project_tags, widget: list, required: false }
+      - label: Carousel
+        name: carousel
+        widget: list
+        required: false
+        summary: '{{fields.caption}}'
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Alt Text, name: alt, widget: string, required: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
   - name: certs
     label: Certs
     label_singular: Certification

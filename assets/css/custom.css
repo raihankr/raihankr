@@ -1,0 +1,67 @@
+/* Site overrides: purple/blue ground palettes, tag pills, carousel, print. */
+html[data-theme='dark'][data-ground='purple'] {
+  --bg: #1f1a29; --ink: #f1eaf4; --muted: #a99fb3;
+  --line: #3a3046; --surface: #2a2236; --accent: #a875ff;
+  --accent-ink: #1f1a29; --ground-swatch: #18222d;
+}
+html[data-theme='dark'][data-ground='blue'] {
+  --bg: #18222d; --ink: #eaf1f5; --muted: #a2b0bd;
+  --line: #2c3c4c; --surface: #212e3b; --accent: #38bdf8;
+  --accent-ink: #18222d; --ground-swatch: #1f1a29;
+}
+html[data-theme='light'][data-ground='purple'] {
+  --bg: #f9f5fb; --ink: #2a2230; --muted: #6e6278;
+  --line: #e5dce8; --surface: #f0e9f3; --accent: #6b3fa0;
+  --accent-ink: #f9f5fb; --ground-swatch: #18222d;
+}
+html[data-theme='light'][data-ground='blue'] {
+  --bg: #f3f7fb; --ink: #1a2630; --muted: #586978;
+  --line: #d5e0e8; --surface: #e6eef5; --accent: #2f6b95;
+  --accent-ink: #f3f7fb; --ground-swatch: #1f1a29;
+}
+.post__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.post__tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.post__tag {
+  padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+}
+.post__tag:hover { color: var(--accent); border-color: var(--accent); }
+.carousel {
+  display: flex; flex-direction: column; gap: 12px;
+  margin: 8px 0 12px;
+}
+.carousel__viewport {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden;
+}
+.carousel__slide { margin: 0; }
+.carousel__slide[hidden] { display: none; }
+.carousel__img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; }
+.carousel__slide figcaption {
+  padding: 10px 16px; font-size: 13px; color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.carousel__controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.carousel__btn {
+  width: 36px; height: 36px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font-size: 16px; line-height: 1;
+}
+.carousel__btn:hover { border-color: var(--accent); color: var(--accent); }
+.carousel__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.carousel__dot {
+  width: 8px; height: 8px; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 0; background: var(--line);
+}
+.carousel__dot.is-active { background: var(--accent); }
+@media print {
+  html[data-theme='dark'],
+  html[data-theme='light'],
+  html[data-theme='dark'][data-ground='purple'],
+  html[data-theme='dark'][data-ground='blue'],
+  html[data-theme='light'][data-ground='purple'],
+  html[data-theme='light'][data-ground='blue'] {
+    --bg: #fff; --ink: #000; --muted: #444;
+    --line: #bbb; --surface: #fff; --accent: #000; --accent-ink: #fff;
+  }
+}
