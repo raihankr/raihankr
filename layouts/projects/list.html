@@ -1,0 +1,32 @@
+{{ define "wrapclass" }}wrap--list{{ end }}
+{{ define "main" }}
+{{- $pages := .Paginate .Pages.ByDate.Reverse -}}
+<header class="page-header">
+  {{- with .Params.kicker }}<span class="kicker kicker--accent">{{ . }}</span>{{ end }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="page-header__lead">{{ . }}</div>{{ end }}
+  <div class="btn-row">
+    <a class="btn btn--ghost" href="{{ "/project_tags/" | relLangURL }}">{{ i18n "allProjectTags" }}</a>
+    <a class="btn btn--ghost" href="{{ "/technologies/" | relLangURL }}">{{ i18n "allTechnologies" }}</a>
+  </div>
+</header>
+
+<main id="main">
+  {{- if $pages.Pages }}
+    <div class="cards">
+      {{- range $pages.Pages }}
+        <a class="card" href="{{ .RelPermalink }}">
+          <span class="card__meta">
+            <span class="card__num">{{ with .Params.status }}{{ . | title }}{{ else }}{{ i18n "projectLabel" }}{{ end }}</span>
+            {{- if not .Date.IsZero }}<span>{{ .Date.Format "Jan 2006" }}</span>{{ end }}
+          </span>
+          <span class="card__title">{{ .Title }}</span>
+          {{- with partial "excerpt.html" . }}<span class="card__excerpt">{{ . }}</span>{{ end }}
+          {{- with .Params.technologies }}<span class="card__read">{{ delimit . " · " }}</span>{{ end }}
+        </a>
+      {{- end }}
+    </div>
+    {{- partial "pager.html" $pages }}
+  {{- end }}
+</main>
+{{ end }}

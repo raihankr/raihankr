@@ -1,0 +1,118 @@
+{{ define "wrapclass" }}wrap--post{{ end }}
+{{ define "main" }}
+<header class="post__header">
+  <div class="post__headline">
+    <span class="kicker kicker--accent">{{ with .Params.status }}{{ . | title }}{{ else }}{{ i18n "projectLabel" }}{{ end }}</span>
+    <h1 class="post__title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="post__subtitle">{{ . }}</p>{{ end }}
+  </div>
+  {{- if not .Date.IsZero }}
+  <div class="post__meta">
+    <span>{{ .Date.Format (.Site.Params.DateFormat | default "January 2, 2006") }}</span>
+  </div>
+  {{- end }}
+</header>
+
+{{- $page := . }}
+{{- with .Params.carousel }}
+<div class="carousel" data-carousel aria-label="{{ i18n "projectGallery" }}">
+  <div class="carousel__viewport">
+    {{- range $i, $slide := . }}
+    <figure class="carousel__slide" data-carousel-slide{{ if ne $i 0 }} hidden{{ end }}>
+      {{ partial "image.html" (dict
+        "src" $slide.image
+        "page" $page
+        "alt" ($slide.alt | default $page.Title)
+        "title" ($slide.caption | default "")
+        "class" "carousel__img"
+        "loading" (cond (eq $i 0) "eager" "lazy")
+      ) }}
+      {{- with $slide.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </div>
+  {{- if gt (len .) 1 }}
+  <div class="carousel__controls">
+    <button class="carousel__btn" type="button" data-carousel-prev aria-label="{{ i18n "previousImage" }}">←</button>
+    <div class="carousel__dots">
+      {{- range $i, $slide := . }}
+      <button class="carousel__dot{{ if eq $i 0 }} is-active{{ end }}" type="button" data-carousel-dot="{{ $i }}" aria-label="{{ i18n "goToImage" (dict "number" (add $i 1)) }}"></button>
+      {{- end }}
+    </div>
+    <button class="carousel__btn" type="button" data-carousel-next aria-label="{{ i18n "nextImage" }}">→</button>
+  </div>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- if or .Params.demo .Params.repo }}
+<div class="btn-row">
+  {{- with .Params.demo }}<a class="btn btn--accent" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ i18n "liveDemo" }}</a>{{ end }}
+  {{- with .Params.repo }}<a class="btn btn--ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ i18n "sourceCode" }}</a>{{ end }}
+</div>
+{{- end }}
+
+{{- with .Params.technologies }}
+<nav class="post__tags" aria-label="{{ i18n "technologies" }}">
+  <span class="kicker">{{ i18n "technologies" }}</span>
+  <span class="post__tag-list">
+    {{- range . }}
+      {{- $href := printf "/technologies/%s/" (urlize .) | relLangURL }}
+      {{- with site.GetPage (printf "/technologies/%s" (urlize .)) }}{{ $href = .RelPermalink }}{{ end }}
+      <a class="post__tag" href="{{ $href }}">{{ . }}</a>
+    {{- end }}
+  </span>
+</nav>
+{{- end }}
+
+{{- with .Params.project_tags }}
+<nav class="post__tags" aria-label="{{ i18n "projectTagsLabel" }}">
+  <span class="kicker">{{ i18n "projectTagsLabel" }}</span>
+  <span class="post__tag-list">
+    {{- range . }}
+      {{- $href := printf "/project_tags/%s/" (urlize .) | relLangURL }}
+      {{- with site.GetPage (printf "/project_tags/%s" (urlize .)) }}{{ $href = .RelPermalink }}{{ end }}
+      <a class="post__tag" href="{{ $href }}">{{ . }}</a>
+    {{- end }}
+  </span>
+</nav>
+{{- end }}
+
+<div class="post__body post__body--wide">
+  <article class="prose" id="main">
+    {{ .Content }}
+  </article>
+</div>
+
+{{- with .Params.carousel }}{{ if gt (len .) 1 }}
+<script>
+(function () {
+  var carousel = document.querySelector('[data-carousel]');
+  if (!carousel) return;
+  var slides = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-slide]'));
+  var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-dot]'));
+  var index = 0;
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      slide.hidden = i !== index;
+    });
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('is-active', i === index);
+    });
+  }
+  var prev = carousel.querySelector('[data-carousel-prev]');
+  var next = carousel.querySelector('[data-carousel-next]');
+  if (prev) prev.addEventListener('click', function () { show(index - 1); });
+  if (next) next.addEventListener('click', function () { show(index + 1); });
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () { show(i); });
+  });
+  carousel.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft') { show(index - 1); }
+    if (event.key === 'ArrowRight') { show(index + 1); }
+  });
+})();
+</script>
+{{ end }}{{ end }}
+{{ end }}

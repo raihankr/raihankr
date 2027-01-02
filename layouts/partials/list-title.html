@@ -1,0 +1,5 @@
+{{- $title := .Title -}}
+{{- if in (slice "section" "taxonomy" "term") .Kind -}}
+  {{- $title = $title | replaceRE "_+" " " | title -}}
+{{- end -}}
+{{- return $title -}}

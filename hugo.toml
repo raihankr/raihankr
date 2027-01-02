@@ -1,0 +1,105 @@
+baseURL = "https://www.raihankr.my.id/"
+locale = "en-us"
+title = "Raihan Khairul Rochman"
+theme = "nuno"
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  category = "categories"
+  series = "series"
+  tag = "tags"
+  project_tag = "project_tags"
+  technology = "technologies"
+
+# JSON is the ⌘K search index and the theme needs it on the home page.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "series"
+    weight = 40
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    # Class-based highlighting, so the theme's palettes drive the colours.
+    noClasses = false
+
+[params]
+  brand = "raihankr"
+  description = "Undergraduate student in astronomy and a computer science enthusiast."
+  tagline = "Notes, since 2026."
+  accent = ""
+  accentLight = ""
+  ground = "purple"
+  defaultTheme = "auto"
+  homeHeader = "profile"
+  homeStyle = "ledger"
+  mainSections = ["posts"]
+  DateFormat = "January 2, 2006"
+  portrait = "images/portrait.jpg"
+
+  [params.author]
+    name = "Raihan Khairul Rochman"
+
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:han@raihankr.my.id"
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/raihankr"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "Resume"
+    name = "Resume"
+    url = "/resume/"
+    weight = 20
+  [[menu.main]]
+    identifier = "certs"
+    name = "Certs"
+    url = "/certs/"
+    weight = 30
+  [[menu.main]]
+    identifier = "projects"
+    name = "Projects"
+    url = "/projects/"
+    weight = 40
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 100
+
+[security.funcs]
+  getenv = ["^HUGO_", "^CI$"]
