@@ -5,84 +5,55 @@
 # left commented out here because this demo ships no PDF; uncomment it and the
 # Download button appears.
 
-name: "Raihan Khairul Rochman"
-role: "Undergraduate Student"
-summary: >-
-  Undergraduate Student in Astronomy in Institut Teknologi Bandung. Also, a
-  tech enthusiast with a minimal background in software engineering.
-location: "Bandung, Indonesia"
-# pdf: "resume.pdf"
-
+name: Raihan Khairul Rochman
+role: Undergraduate Student
+summary: Undergraduate Student in Astronomy in Institut Teknologi Bandung. Also, a tech enthusiast with a minimal background in software engineering.
+location: Bandung, Indonesia
 contact:
-  - label: "Email"
-    value: "han@raihankr.my.id"
-    url: "mailto:han@raihankr.my.id"
-  - label: "GitHub"
-    value: "github.com/raihankr"
-    url: "https://github.com/raihankr"
-  - label: "Site"
-    value: "www.raihankr.my.id"
-    url: "https://www.raihankr.my.id"
-
-# The figure row across the top. Three or four reads best; more than that and
-# none of them land.
-# highlights:
-#   - figure: "8y"
-#     label: "Building platforms"
-#   - figure: "40+"
-#     label: "Services migrated"
-#   - figure: "99.98%"
-#     label: "Availability held"
-
-# achievements:
-#   - title: "Halved deploy time"
-#     body: >-
-#       Replaced a bespoke release script with a declarative pipeline, taking the
-#       median deploy from 22 minutes to 9 and removing the one person who
-#       understood it from the critical path.
-#   - title: "Cut spend by a third"
-#     body: >-
-#       Found and switched off what nobody owned. Most of the saving was idle
-#       capacity reserved for a peak that had moved two years earlier.
-
+  - label: Email
+    value: han@raihankr.my.id
+    url: mailto:han@raihankr.my.id
+  - label: GitHub
+    value: github.com/raihankr
+    url: https://github.com/raihankr
+  - label: Site
+    value: www.raihankr.my.id
+    url: https://www.raihankr.my.id
 experience:
-  - role: "Game Developer"
-    company: "Freelance"
-    from: "March 2025"
-    to: "July 2025"
+  - role: Game Developer
+    company: Freelance
+    from: March 2025
+    to: July 2025
     current: true
     bullets:
-      - "Lorem ipsum dolor sit amet."
-      - "Lorem ipsum dolor sit amet."
-      - "Lorem ipsum dolor sit amet."
-    stack: "Unity"
-  - role: "Quality Assurance Tester"
-    company: "PT. Neuronworks Indonesia"
-    from: "July 2025"
-    to: "October 2025"
+      - Lorem ipsum dolor sit amet.
+      - Lorem ipsum dolor sit amet.
+      - Lorem ipsum dolor sit amet.
+    stack: Unity
+  - role: Quality Assurance Tester
+    company: PT. Neuronworks Indonesia
+    from: July 2025
+    to: October 2025
     bullets:
-      - "Lorem ipsum dolor sit amet."
-      - "Lorem ipsum dolor sit amet."
-    stack: "Node.Js · Playwright · Postman"
-
+      - Lorem ipsum dolor sit amet.
+      - Lorem ipsum dolor sit amet.
+    stack: Node.Js · Playwright · Postman
 skills:
-  - group: "Platforms"
-    items: "Kubernetes, AWS, Azure, bare metal when it is genuinely cheaper"
-  - group: "Languages"
-    items: "Go, Python, Bash, enough SQL to be dangerous"
-  - group: "Operations"
-    items: "Terraform, Prometheus, Grafana, OpenTelemetry"
-  - group: "Practice"
-    items: "Incident review, capacity planning, writing things down"
-
+  - group: Platforms
+    items: Kubernetes, AWS, Azure, bare metal when it is genuinely cheaper
+  - group: Languages
+    items: Go, Python, Bash, enough SQL to be dangerous
+  - group: Operations
+    items: Terraform, Prometheus, Grafana, OpenTelemetry
+  - group: Practice
+    items: Incident review, capacity planning, writing things down
 education:
-  - school: "Institut Teknologi Bandung"
-    award: "Undergraduate in Astronomy"
-    years: "2026 — Present"
-  - school: "SMKN 4 Bandung"
-    award: "Software Engineering"
-    years: "2023 — 2026"
-
+  - school: Institut Teknologi Bandung
+    award: Undergraduate in Astronomy
+    years: 2026 — Present
+  - school: SMKN 4 Bandung
+    award: Software Engineering
+    years: 2023 — 2026
 languages:
-  - "Indonesia"
-  - "English"
+  - Indonesia
+  - English
