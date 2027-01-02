@@ -87,6 +87,7 @@ collections:
     view_groups:
       - field: draft
         label: Draft Status
+    icon: post
   - name: projects
     label: Projects
     label_singular: Project
