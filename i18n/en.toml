@@ -23,6 +23,12 @@ other = "Search"
 [switchColourTheme]
 other = "Switch colour theme"
 
+[scrollNavPrev]
+other = "Show previous navigation links"
+
+[scrollNavNext]
+other = "Show more navigation links"
+
 # Announced by the theme toggle. The label describes where the button goes,
 # not where you are, so it is the opposite of the current mode.
 [switchToLight]

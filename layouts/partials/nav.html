@@ -1,0 +1,55 @@
+{{- $brand := .Site.Params.brand | default (replaceRE "^https?://" "" (trim .Site.BaseURL "/")) -}}
+<nav class="nav">
+  <a class="nav__brand" href="{{ "" | relURL }}">{{ $brand }}</a>
+
+  {{- /* All menu links stay in the header on every viewport. On mobile this
+         group becomes a single-row horizontal strip (see custom.css), with
+         prev/next buttons shown by app.js only when links overflow. */ -}}
+  <span class="nav__scroll">
+    <span class="nav__links" id="nav-links">
+      {{- range .Site.Menus.main }}
+        {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
+        <a class="nav__link"
+           href="{{ .URL | relURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </span>
+    <button class="nav__scroll-btn nav__scroll-btn--prev" type="button"
+            data-nuno-nav-scroll="prev" aria-controls="nav-links"
+            aria-label="{{ i18n "scrollNavPrev" }}" hidden>
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button class="nav__scroll-btn nav__scroll-btn--next" type="button"
+            data-nuno-nav-scroll="next" aria-controls="nav-links"
+            aria-label="{{ i18n "scrollNavNext" }}" hidden>
+      <span aria-hidden="true">›</span>
+    </button>
+  </span>
+
+  {{- /* Language switcher. Only on a multilingual build, and only listing the
+         languages this page actually exists in — offering a link to a page that
+         is not translated sends the reader to a 404 rather than to a
+         translation. Plain links, not a dropdown: with two or three languages a
+         menu is more machinery than the job needs. */ -}}
+  {{- with .Translations }}
+    <span class="nav__langs">
+      {{- range . }}
+        <a class="nav__lang" href="{{ .Permalink }}" lang="{{ .Language.Locale }}"
+           hreflang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Lang }}</a>
+      {{- end }}
+    </span>
+  {{- end }}
+
+  <button class="nav__icon" type="button" data-nuno-theme-toggle aria-label="{{ i18n "switchColourTheme" }}">
+    <span data-nuno-theme-glyph aria-hidden="true">☾</span>
+  </button>
+
+  {{- /* Desktop: a search pill. Mobile: a round icon. Both open the overlay. */}}
+  <button class="nav__search nav__desktop-only" type="button" data-nuno-search-open>
+    <span aria-hidden="true">⌕</span>
+    <span class="nav__search-fake">{{ i18n "searchPosts" }}</span>
+    <span class="nav__kbd" data-nuno-kbd>⌘K</span>
+  </button>
+  <button class="nav__icon nav__mobile-only" type="button" data-nuno-search-open aria-label="{{ i18n "searchPosts" }}">
+    <span aria-hidden="true">⌕</span>
+  </button>
+</nav>

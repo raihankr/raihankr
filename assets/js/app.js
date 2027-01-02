@@ -85,6 +85,51 @@
 
   paintToggles();
 
+  /* --- Mobile nav strip -------------------------------------------------- */
+
+  /* Below 760px the header links scroll sideways. Show an arrow on each side
+     only while links overflow in that direction, and bring the current page's
+     link into view on load if it starts out clipped. */
+  (function navStrip() {
+    var scroller = $('.nav__scroll');
+    var strip = $('.nav__links');
+    if (!scroller || !strip) return;
+    var prev = $('[data-nuno-nav-scroll="prev"]', scroller);
+    var next = $('[data-nuno-nav-scroll="next"]', scroller);
+
+    function sync() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      var pos = strip.scrollLeft;
+      if (prev) prev.hidden = max <= 1 || pos <= 1;
+      if (next) next.hidden = max <= 1 || pos >= max - 1;
+    }
+
+    function step(dir) {
+      var amount = Math.max(80, strip.clientWidth * 0.7);
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (strip.scrollBy) {
+        strip.scrollBy({ left: dir * amount, behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        strip.scrollLeft += dir * amount;
+      }
+    }
+
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+    strip.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+
+    var active = $('[aria-current="page"]', strip);
+    if (active && strip.scrollWidth > strip.clientWidth) {
+      var s = strip.getBoundingClientRect();
+      var a = active.getBoundingClientRect();
+      if (a.left < s.left || a.right > s.right) {
+        strip.scrollLeft += a.left - s.left - (strip.clientWidth - a.width) / 2;
+      }
+    }
+    sync();
+  })();
+
   /* --- Sticky nav hairline ---------------------------------------------- */
 
   (function stickyNav() {

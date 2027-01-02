@@ -19,6 +19,80 @@ html[data-theme='light'][data-ground='blue'] {
   --line: #d5e0e8; --surface: #e6eef5; --accent: #2f6b95;
   --accent-ink: #f3f7fb; --ground-swatch: #1f1a29;
 }
+/* Desktop: the scroll wrapper is only there for mobile; let the links
+   participate directly in the nav row as before. */
+.nav__scroll { display: contents; }
+.nav__links { display: contents; }
+.nav__scroll-btn { display: none; }
+
+/* Mobile: keep the header on one row. The links become a horizontally
+   scrollable strip between the brand and the icons. Arrow buttons (shown by
+   app.js while links overflow in that direction) and an edge fade make the
+   scrollability explicit. */
+@media (max-width: 760px) {
+  .nav { gap: 10px; }
+  .nav__scroll {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    position: relative;
+    order: 1;
+  }
+  .nav__links {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding-right: 24px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__link { flex: none; white-space: nowrap; }
+  .nav__scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: 24px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .nav__scroll-btn[hidden] { display: none; }
+  .nav__scroll-btn:hover { color: var(--ink); }
+  .nav__scroll-btn--prev {
+    left: 0;
+    background: linear-gradient(to right, var(--bg) 60%, transparent);
+  }
+  .nav__scroll-btn--next {
+    right: 0;
+    background: linear-gradient(to left, var(--bg) 60%, transparent);
+  }
+  .nav__langs { order: 2; }
+  .nav__mobile-only { order: 3; }
+  [data-nuno-theme-toggle] { order: 4; }
+}
+
 .post__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .post__tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .post__tag {

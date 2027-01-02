@@ -20,10 +20,9 @@
     {{- with $rss }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">RSS</a>{{ end }}
   </span>
 
-  {{- /* Mobile puts the nav links here instead */}}
+  {{- /* Mobile nav links live in the header; the mobile footer keeps RSS. */}}
   <span class="foot__mobile">
     <span class="foot__links">
-      {{- range $s.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}
       {{- with $rss }}<a href="{{ . }}">RSS</a>{{ end }}
     </span>
   </span>
