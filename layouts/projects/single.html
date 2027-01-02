@@ -13,6 +13,37 @@
   {{- end }}
 </header>
 
+{{- $page := . }}
+{{- with .Params.carousel }}
+<div class="carousel" data-carousel aria-label="{{ i18n "projectGallery" }}">
+  <div class="carousel__viewport">
+    {{- range $i, $slide := . }}
+    <figure class="carousel__slide" data-carousel-slide{{ if ne $i 0 }} hidden{{ end }}>
+      {{ partial "image.html" (dict
+        "src" $slide.image
+        "alt" ($slide.alt | default $page.Title)
+        "title" ($slide.caption | default "")
+        "class" "carousel__img"
+        "loading" (cond (eq $i 0) "eager" "lazy")
+      ) }}
+      {{- with $slide.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </div>
+  {{- if gt (len .) 1 }}
+  <div class="carousel__controls">
+    <button class="carousel__btn" type="button" data-carousel-prev aria-label="{{ i18n "previousImage" }}">←</button>
+    <div class="carousel__dots">
+      {{- range $i, $slide := . }}
+      <button class="carousel__dot{{ if eq $i 0 }} is-active{{ end }}" type="button" data-carousel-dot="{{ $i }}" aria-label="{{ i18n "goToImage" (dict "number" (add $i 1)) }}"></button>
+      {{- end }}
+    </div>
+    <button class="carousel__btn" type="button" data-carousel-next aria-label="{{ i18n "nextImage" }}">→</button>
+  </div>
+  {{- end }}
+</div>
+{{- end }}
+
 {{- if or .Params.demo .Params.repo }}
 <div class="btn-row">
   {{- with .Params.demo }}<a class="btn btn--accent" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ i18n "liveDemo" }}</a>{{ end }}
@@ -44,37 +75,6 @@
     {{- end }}
   </span>
 </nav>
-{{- end }}
-
-{{- $page := . }}
-{{- with .Params.carousel }}
-<div class="carousel" data-carousel aria-label="{{ i18n "projectGallery" }}">
-  <div class="carousel__viewport">
-    {{- range $i, $slide := . }}
-    <figure class="carousel__slide" data-carousel-slide{{ if ne $i 0 }} hidden{{ end }}>
-      {{ partial "image.html" (dict
-        "src" $slide.image
-        "alt" ($slide.alt | default $page.Title)
-        "title" ($slide.caption | default "")
-        "class" "carousel__img"
-        "loading" (cond (eq $i 0) "eager" "lazy")
-      ) }}
-      {{- with $slide.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-    </figure>
-    {{- end }}
-  </div>
-  {{- if gt (len .) 1 }}
-  <div class="carousel__controls">
-    <button class="carousel__btn" type="button" data-carousel-prev aria-label="{{ i18n "previousImage" }}">←</button>
-    <div class="carousel__dots">
-      {{- range $i, $slide := . }}
-      <button class="carousel__dot{{ if eq $i 0 }} is-active{{ end }}" type="button" data-carousel-dot="{{ $i }}" aria-label="{{ i18n "goToImage" (dict "number" (add $i 1)) }}"></button>
-      {{- end }}
-    </div>
-    <button class="carousel__btn" type="button" data-carousel-next aria-label="{{ i18n "nextImage" }}">→</button>
-  </div>
-  {{- end }}
-</div>
 {{- end }}
 
 <div class="post__body post__body--wide">

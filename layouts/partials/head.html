@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {{- /* Title */ -}}
-{{- $title := cond .IsHome $s.Title (printf "%s · %s" .Title $s.Title) -}}
+{{- $pageTitle := partial "list-title.html" . -}}
+{{- $title := cond .IsHome $s.Title (printf "%s · %s" $pageTitle $s.Title) -}}
 <title>{{ $title }}</title>
 
 {{- /* Description */ -}}
@@ -47,7 +48,7 @@
 
 {{- /* Open Graph */ -}}
 <meta property="og:site_name" content="{{ $s.Title }}">
-<meta property="og:title" content="{{ cond .IsHome $s.Title .Title }}">
+<meta property="og:title" content="{{ cond .IsHome $s.Title $pageTitle }}">
 <meta property="og:description" content="{{ $desc | plainify | chomp }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
