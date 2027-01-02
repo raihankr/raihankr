@@ -201,3 +201,131 @@ collections:
             widget: hidden
             default: single
           - include: body
+      - name: resume
+        label: Resume
+        file: /data/resume.yaml
+        format: yaml
+        fields:
+          - label: Name
+            name: name
+            widget: string
+            required: false
+          - label: Role
+            name: role
+            widget: string
+            required: false
+          - label: Summary
+            name: summary
+            widget: text
+            required: false
+          - label: Location
+            name: location
+            widget: string
+            required: false
+          - label: PDF
+            name: pdf
+            widget: string
+            required: false
+            hint: Path under static/ (e.g. resume.pdf)
+          - label: Contact
+            name: contact
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - label: Label
+                name: label
+                widget: string
+              - label: Value
+                name: value
+                widget: string
+              - label: URL
+                name: url
+                widget: string
+                required: false
+          - label: Highlights
+            name: highlights
+            widget: list
+            required: false
+            summary: "{{fields.figure}} {{fields.label}}"
+            fields:
+              - label: Figure
+                name: figure
+                widget: string
+              - label: Label
+                name: label
+                widget: string
+          - label: Achievements
+            name: achievements
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Body
+                name: body
+                widget: text
+          - label: Experience
+            name: experience
+            widget: list
+            required: false
+            summary: "{{fields.role}}"
+            fields:
+              - label: Role
+                name: role
+                widget: string
+              - label: Company
+                name: company
+                widget: string
+              - label: From
+                name: from
+                widget: string
+              - label: To
+                name: to
+                widget: string
+              - label: Current
+                name: current
+                widget: boolean
+                default: false
+                required: false
+              - label: Bullets
+                name: bullets
+                widget: list
+                required: false
+              - label: Stack
+                name: stack
+                widget: string
+                required: false
+          - label: Skills
+            name: skills
+            widget: list
+            required: false
+            summary: "{{fields.group}}"
+            fields:
+              - label: Group
+                name: group
+                widget: string
+              - label: Items
+                name: items
+                widget: string
+          - label: Education
+            name: education
+            widget: list
+            required: false
+            summary: "{{fields.school}}"
+            fields:
+              - label: School
+                name: school
+                widget: string
+              - label: Award
+                name: award
+                widget: string
+              - label: Years
+                name: years
+                widget: string
+          - label: Languages
+            name: languages
+            widget: list
+            required: false
