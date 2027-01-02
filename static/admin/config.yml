@@ -1,80 +1,203 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
-
 backend:
   name: github
   repo: raihankr/raihankr
   branch: main
-
-# nuno resolves Markdown images against Hugo's assets folder, so uploads go
-# there and are referenced with a leading slash (trimmed by the theme).
 media_folder: /assets/images
 public_folder: /images
-
+fieldsets:
+  title:
+    - label: Title
+      name: title
+      widget: string
+  description:
+    - label: Description
+      name: description
+      widget: text
+      required: false
+  header:
+    - include: title
+    - include: description
+  publishing:
+    - label: Date
+      name: date
+      widget: datetime
+      picker_utc: true
+    - label: Draft
+      name: draft
+      widget: boolean
+      default: true
+  body:
+    - label: Body
+      name: body
+      widget: markdown
+      required: false
+app_title: Raihan Khairul Rochman
+locale: en_GB
+logo:
+  src: /favicon.svg
+favicon: /favicon.svg
+theme:
+  colors:
+    background: "#1f1a29"
+    accent: "#a875ff"
+editor:
+  assistant: false
 collections:
   - name: posts
     label: Posts
     label_singular: Post
     folder: /content/posts
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
     create: true
     fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Description, name: description, widget: text, required: false }
-      - { label: Date, name: date, widget: datetime, picker_utc: true }
-      - { label: Draft, name: draft, widget: boolean, default: true }
-      - { label: Categories, name: categories, widget: list, required: false }
-      - { label: Tags, name: tags, widget: list, required: false }
-      - { label: Series, name: series, widget: list, required: false }
-      - { label: Series Order, name: seriesOrder, widget: number, required: false, value_type: int }
-      - { label: Series Group, name: seriesGroup, widget: string, required: false }
-      - { label: Body, name: body, widget: markdown }
-
+      - include: header
+      - include: publishing
+      - label: Categories
+        name: categories
+        widget: list
+        required: false
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+      - label: Series
+        name: series
+        widget: list
+        required: false
+      - label: Series Order
+        name: seriesOrder
+        widget: number
+        required: false
+        value_type: int
+      - label: Series Group
+        name: seriesGroup
+        widget: string
+        required: false
+      - include: body
   - name: projects
     label: Projects
     label_singular: Project
     folder: /content/projects
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
     create: true
     fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Description, name: description, widget: text, required: false }
-      - { label: Date, name: date, widget: datetime, picker_utc: true }
-      - { label: Draft, name: draft, widget: boolean, default: true }
-      - { label: Status, name: status, widget: string, required: false, default: active }
-      - { label: Technologies, name: technologies, widget: list, required: false }
-      - { label: Repository URL, name: repo, widget: string, required: false }
-      - { label: Demo URL, name: demo, widget: string, required: false }
-      - { label: Project Tags, name: project_tags, widget: list, required: false }
+      - include: header
+      - include: publishing
+      - label: Status
+        name: status
+        widget: string
+        required: false
+        default: active
+      - label: Technologies
+        name: technologies
+        widget: list
+        required: false
+      - label: Repository URL
+        name: repo
+        widget: string
+        required: false
+      - label: Demo URL
+        name: demo
+        widget: string
+        required: false
+      - label: Project Tags
+        name: project_tags
+        widget: list
+        required: false
       - label: Carousel
         name: carousel
         widget: list
         required: false
-        summary: '{{fields.caption}}'
+        summary: "{{fields.caption}}"
         fields:
-          - { label: Image, name: image, widget: image }
-          - { label: Alt Text, name: alt, widget: string, required: false }
-          - { label: Caption, name: caption, widget: string, required: false }
-      - { label: Body, name: body, widget: markdown }
-
+          - label: Image
+            name: image
+            widget: image
+          - label: Alt Text
+            name: alt
+            widget: string
+            required: false
+          - label: Caption
+            name: caption
+            widget: string
+            required: false
+      - include: body
   - name: certs
     label: Certs
     label_singular: Certification
     folder: /content/certs
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
     create: true
     fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Short Title, name: shortTitle, widget: string, required: false }
-      - { label: Date, name: date, widget: datetime, picker_utc: true }
-      - { label: Draft, name: draft, widget: boolean, default: true }
+      - include: title
+      - label: Short Title
+        name: shortTitle
+        widget: string
+        required: false
+      - include: publishing
       - label: Certification Metadata
         name: certMeta
         widget: object
         fields:
-          - { label: Issuer, name: issuer, widget: string }
-          - { label: Badge Image, name: badgeImage, widget: string, required: false, hint: "Path under assets/ (e.g. images/badges/foo.png) or a full URL" }
-          - { label: Earned Date, name: earnedDate, widget: datetime, type: date, picker_utc: true, required: false }
-          - { label: Expiry Date, name: expiryDate, widget: datetime, type: date, picker_utc: true, required: false }
-          - { label: Status, name: status, widget: string, required: false, default: Active }
-          - { label: Level, name: level, widget: string, required: false }
-          - { label: Credential ID, name: credentialId, widget: string, required: false }
-          - { label: Credential URL, name: credentialUrl, widget: string, required: false }
-          - { label: Skills, name: skills, widget: list, required: false }
-      - { label: Body, name: body, widget: markdown, required: false }
+          - label: Issuer
+            name: issuer
+            widget: string
+          - label: Badge Image
+            name: badgeImage
+            widget: image
+            required: false
+            hint: Stored alongside this certification, or a full URL
+          - label: Earned Date
+            name: earnedDate
+            widget: datetime
+            type: date
+            picker_utc: true
+            required: false
+          - label: Expiry Date
+            name: expiryDate
+            widget: datetime
+            type: date
+            picker_utc: true
+            required: false
+          - label: Status
+            name: status
+            widget: string
+            required: false
+            default: Active
+          - label: Level
+            name: level
+            widget: string
+            required: false
+          - label: Credential ID
+            name: credentialId
+            widget: string
+            required: false
+          - label: Credential URL
+            name: credentialUrl
+            widget: string
+            required: false
+          - label: Skills
+            name: skills
+            widget: list
+            required: false
+      - include: body
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About
+        file: /content/about.md
+        fields:
+          - include: header
+          - label: Layout
+            name: layout
+            widget: hidden
+            default: single
+          - include: body

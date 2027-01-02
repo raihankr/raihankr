@@ -14,7 +14,7 @@ project_tags:
   - Tool
   - Translator
 carousel:
-  - image: /images/project_sundanese-script-translator_view.png
+  - image: project_sundanese-script-translator_view.png
     alt: Sundanese Script Translator's Website Appearance
     caption: ''
 ---

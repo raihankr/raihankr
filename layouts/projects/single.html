@@ -21,6 +21,7 @@
     <figure class="carousel__slide" data-carousel-slide{{ if ne $i 0 }} hidden{{ end }}>
       {{ partial "image.html" (dict
         "src" $slide.image
+        "page" $page
         "alt" ($slide.alt | default $page.Title)
         "title" ($slide.caption | default "")
         "class" "carousel__img"
