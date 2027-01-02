@@ -8,7 +8,7 @@
 
 ## Content types & taxonomies
 - Posts: `content/posts/`, using `tags`, `categories`, `series`.
-- Projects: `content/projects/` with custom layouts in `layouts/projects/`. Front matter uses `status`, `technologies`, `project_tags`, `repo`, `demo`, and `carousel` (list of `{image, alt, caption}`); do not use `tags` or `tech` for projects.
+- Projects: `content/projects/` with custom layouts in `layouts/projects/`. Front matter uses `status`, `technologies`, `project_tags`, `repo`, `demo`, and `carousel` (list of `{image, alt, caption}`).
 - Post tags and project tags are separate taxonomies. Hugo expects the plural config value as the front matter key: `project_tag = "project_tags"` → `project_tags:`; `technology = "technologies"` → `technologies:`. URLs are `/project_tags/<term>/` and `/technologies/<term>/`.
 - `/projects` includes buttons for all project tags and all technologies. `/projects` single pages link tags/technologies to term pages and render the carousel (inline JS in `layouts/projects/single.html`, CSS in `layouts/partials/head.html`).
 - Keep `archetypes/` and `static/admin/config.yml` (Sveltia CMS) in sync when adding content fields. CMS uploads go to `assets/images` and are referenced in content as `images/...` (e.g. `images/foo.png`).
