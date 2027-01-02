@@ -22,7 +22,8 @@ fieldsets:
     - label: Date
       name: date
       widget: datetime
-      picker_utc: true
+      picker_utc: false
+      output_utc: true
     - label: Draft
       name: draft
       widget: boolean
