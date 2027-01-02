@@ -77,6 +77,16 @@ collections:
         widget: string
         required: false
       - include: body
+    view_filters:
+      - field: draft
+        label: Drafts
+        eq: true
+      - field: draft
+        label: Published
+        eq: false
+    view_groups:
+      - field: draft
+        label: Draft Status
   - name: projects
     label: Projects
     label_singular: Project
