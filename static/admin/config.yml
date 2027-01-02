@@ -214,6 +214,7 @@ collections:
             widget: hidden
             default: single
           - include: body
+        icon: info
       - name: resume
         label: Resume
         file: /data/resume.yaml
@@ -342,4 +343,5 @@ collections:
             name: languages
             widget: list
             required: false
+        icon: docs
     icon: folder
